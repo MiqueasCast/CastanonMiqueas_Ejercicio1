@@ -21,3 +21,35 @@ while (!valid)
     }
 }
 
+Console.Write("Ingrese su edad:");
+int age = int.Parse(Console.ReadLine());
+Console.Write("Ingrese su temperatura:");
+double temperature = double.Parse(Console.ReadLine());
+Console.Write("Ingrese su saturación de oxígeno:");
+double oxygenSaturation = double.Parse(Console.ReadLine());
+Console.Write("Ingrese nivel de dolor (0-10): ");
+int painLevel = int.Parse(Console.ReadLine());
+Console.Write("Ingrese presión sistólica: ");
+int systolicPressure = int.Parse(Console.ReadLine());
+
+if (age < 0 || age > 120)
+{
+    Console.WriteLine("Edad no válida.");
+}
+else if (temperature < 30 || temperature > 45)
+{
+    Console.WriteLine("Temperatura no válida.");
+}
+else if (oxygenSaturation < 0 || oxygenSaturation > 100)
+{
+    Console.WriteLine("Saturación de oxígeno no válida.");
+}
+else if (painLevel < 1 || painLevel > 10)
+{
+    Console.WriteLine("Nivel de dolor no válido. Por favor, ingrese un valor entre 0 y 10.");
+}
+else if (systolicPressure < 50 || systolicPressure > 250)
+{
+    Console.WriteLine("Presión sistólica no válida.");
+}
+
