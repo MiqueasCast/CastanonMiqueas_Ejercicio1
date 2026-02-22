@@ -23,13 +23,13 @@ while (!valid)
 
 Console.Write("Ingrese su edad:");
 int age = int.Parse(Console.ReadLine());
-Console.Write("Ingrese su temperatura:");
+Console.Write("Ingrese su temperatura (30 - 45): ");
 double temperature = double.Parse(Console.ReadLine());
-Console.Write("Ingrese su saturación de oxígeno:");
+Console.Write("Ingrese su saturación de oxígeno (0 - 100):");
 double oxygenSaturation = double.Parse(Console.ReadLine());
 Console.Write("Ingrese nivel de dolor (0-10): ");
 int painLevel = int.Parse(Console.ReadLine());
-Console.Write("Ingrese presión sistólica: ");
+Console.Write("Ingrese presión sistólica (50 - 250): ");
 int systolicPressure = int.Parse(Console.ReadLine());
 
 if (age < 0 || age > 120)
@@ -52,4 +52,39 @@ else if (systolicPressure < 50 || systolicPressure > 250)
 {
     Console.WriteLine("Presión sistólica no válida.");
 }
+else
+{
+    switch (options)
+    {
+        case 1:
+            if (oxygenSaturation < 90 || systolicPressure < 90 || systolicPressure > 140)
+            {
+                Console.WriteLine("Prioridad alta");
+                Console.WriteLine("Acción sugerida: Ranimación inmediata");
+            }
+            else
+            {
+                if (temperature >= 38.5 || temperature < 35)
+                {
+                    Console.WriteLine("Prioridad alta");
+                    Console.WriteLine("Acción sugerida: Evaluación médica urgente");
+                }
+                else if (painLevel >= 5)
+                {
+                    Console.WriteLine("Prioridad media");
+                    Console.WriteLine("Acción sugerida: Evaluación médica en breve");
+                }
+                else             
+                {
+                    Console.WriteLine("Prioridad baja");
+                    Console.WriteLine("Acción sugerida: Evaluación médica programada");
+                }
+            }
+            break;
 
+        case 2:
+
+    }
+}
+
+;
